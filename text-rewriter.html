@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Text Rewriter - Free AI Tools Hub</title>
+  <style>
+    body { font-family: Arial; background: #f0f4ff; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    textarea { width: 100%; height: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+    button { background: #4f46e5; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+    button:hover { background: #4338ca; }
+    #output { margin-top: 20px; padding: 15px; background: #eef2ff; border-radius: 5px; white-space: pre-wrap; }
+    a { text-decoration: none; color: #4f46e5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/">← Back to Home</a>
+    <h1>AI Text Rewriter</h1>
+    <p>Apna text paste karo aur "Rewrite" dabao</p>
+    <textarea id="inputText" placeholder="Yahan apna paragraph paste karein..."></textarea>
+    <br>
+    <button onclick="rewriteText()">Rewrite Text</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function rewriteText() {
+      let text = document.getElementById("inputText").value;
+      if(text.trim() === "") {
+        alert("Pehle kuch text likho!");
+        return;
+      }
+      // Simple rewriter - words ko change karta hai
+      let rewritten = text
+        .replace(/acha/g, "behtareen")
+        .replace(/bohot/g, "intehai")
+        .replace(/karna/g, "anjam dena")
+        .replace(/aasan/g, "sahulat bhara");
+      
+      document.getElementById("output").innerHTML = "<b>Rewritten Text:</b><br>" + rewritten;
+    }
+  </script>
+</body>
+  </html>
